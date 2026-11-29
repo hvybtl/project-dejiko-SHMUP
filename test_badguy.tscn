@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://db621bfa8yr3d"]
+
+[ext_resource type="Script" uid="uid://dame5rsf7cigg" path="res://test_badguy.gd" id="1_ljubq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32gta"]
+size = Vector2(20, 11.6)
+
+[node name="test badguy" type="Area2D" unique_id=2063416856]
+script = ExtResource("1_ljubq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=497076168]
+scale = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_32gta")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=458343357]
+offset_left = -202.0
+offset_top = -116.0
+offset_right = 200.0
+offset_bottom = 117.0
+
+[node name="CentreContainer" type="CenterContainer" parent="." unique_id=807024992]
+offset_left = -202.0
+offset_top = -116.0
+offset_right = 200.0
+offset_bottom = 116.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CentreContainer" unique_id=1904549792]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

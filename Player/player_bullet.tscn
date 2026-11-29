@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bogn1tb26q7d1"]
+
+[ext_resource type="Script" uid="uid://bcpoikt6fmf4g" path="res://Player/player_bullet.gd" id="1_5ljcc"]
+[ext_resource type="Texture2D" uid="uid://b4cv6no2525p5" path="res://Player/bullet.png" id="1_88ptc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_32gta"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_88ptc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32gta"]
+
+[node name="PlayerBullet" type="Area2D" unique_id=151581649]
+z_index = -2
+collision_layer = 16777214
+script = ExtResource("1_5ljcc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=773647727]
+position = Vector2(0, -3)
+sprite_frames = SubResource("SpriteFrames_32gta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=263129000]
+scale = Vector2(1.25, 1.25)
+shape = SubResource("RectangleShape2D_32gta")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
