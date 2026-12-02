@@ -9,8 +9,10 @@ var bombs = 2
 const SPEED = 5
 var CanShoot = true
 var Invulnerable=false
+var Bombing = false
 var frame_count=0
 var time_since_death=0
+var time_bombing=0
 var score = 0
 
 
@@ -29,7 +31,19 @@ func _process(_delta):
 	
 	if Input.is_action_pressed("SHOOT") && CanShoot:
 		shoot()
-	direction=direction.normalized()
+	
+	if Input.is_action_pressed("BOMB") && bombs>0 && Bombing==false:
+		Bombing=true
+		bombs-=1
+	
+	if Bombing && time_bombing<45:
+		bomb()
+		time_bombing+=1
+	if time_bombing>=45:
+		Bombing=false
+		time_bombing=0
+		%BulletClear.scale=Vector2(0.01,0.01)
+	direction=direction.normalized() #.rotated(rotation) could be evil control gimmick
 	position+=(direction)*SPEED
 	
 	if Invulnerable:
@@ -50,8 +64,19 @@ func _process(_delta):
 func shoot():
 	var bullet=BULLET.instantiate()
 	bullet.global_position=$BulletSource.global_position
+	bullet.rotation=rotation
 	game_node.add_child(bullet)
 	
+func bomb():
+	var bullets=[]
+	%BulletClear.scale=Vector2(time_bombing,time_bombing)
+	%BulletClear.position=position
+	for i in range(10):
+		bullets.append(BULLET.instantiate())
+		bullets[i].rotation=i*(2*PI/10)
+		bullets[i].damage=50
+		game_node.add_child((bullets[i]))
+		bullets[i].global_position=$BulletSource.global_position
 
 func kill():
 	if Invulnerable:
@@ -62,3 +87,8 @@ func kill():
 	if lives<0:
 		#GameOver()
 		queue_free()
+
+
+func _on_bullet_clear_area_entered(area):
+	if area.has_method("ClearBullet"):
+		area.ClearBullet()

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://tlu2mjj1pa4x"]
+
+[ext_resource type="Script" uid="uid://shu3c1xfbt03" path="res://Items/item.gd" id="1_07jwt"]
+[ext_resource type="Texture2D" uid="uid://b2t7ybskhccn1" path="res://Items/bomb.png" id="2_hj40t"]
+[ext_resource type="Texture2D" uid="uid://bjimwqvav5tyo" path="res://Items/Life.png" id="3_2ihp4"]
+[ext_resource type="Texture2D" uid="uid://ds7vikjbae0ad" path="res://Items/power.png" id="4_h15oq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_32gta"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mnkty"]
+size = Vector2(148, 96)
+
+[node name="Item" type="Area2D" unique_id=883628118]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_07jwt")
+
+[node name="MagnetRegion" type="Area2D" parent="." unique_id=359476617]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MagnetRegion" unique_id=1863575940]
+scale = Vector2(30, 30)
+shape = SubResource("CircleShape2D_32gta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=468993645]
+shape = SubResource("RectangleShape2D_mnkty")
+
+[node name="Bomb" type="Sprite2D" parent="." unique_id=436550400]
+visible = false
+texture = ExtResource("2_hj40t")
+
+[node name="Life" type="Sprite2D" parent="." unique_id=752449997]
+visible = false
+texture = ExtResource("3_2ihp4")
+
+[node name="Power" type="Sprite2D" parent="." unique_id=263670455]
+visible = false
+texture = ExtResource("4_h15oq")

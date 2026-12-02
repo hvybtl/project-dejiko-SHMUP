@@ -13,7 +13,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	position+=direction*speed
+	position+=direction.rotated(rotation)*speed
 	travelled+=speed
 	if travelled>RANGE:
 		queue_free()

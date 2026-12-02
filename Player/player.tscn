@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://c8txmahggbpx1" path="res://Player/Player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://b5qd11k6ttj4g" path="res://Player/dejiko.png" id="2_onrkg"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_32gta"]
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_32gta"]
 animations = [{
 "frames": [{
@@ -16,6 +14,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32gta"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kqfgo"]
+
 [node name="Player" type="Area2D" unique_id=1930220809]
 top_level = true
 script = ExtResource("1_4flbx")
@@ -24,12 +26,39 @@ script = ExtResource("1_4flbx")
 unique_name_in_owner = true
 position = Vector2(0, -20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=289840703]
-scale = Vector2(0.5, 0.5)
-shape = SubResource("RectangleShape2D_32gta")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1921339205]
 unique_name_in_owner = true
 position = Vector2(-12, -5)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_32gta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=289840703]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_32gta")
+
+[node name="BulletClear" type="Area2D" parent="." unique_id=2052350218]
+unique_name_in_owner = true
+top_level = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletClear" unique_id=70352851]
+top_level = true
+scale = Vector2(0.1, 0.1)
+shape = SubResource("CircleShape2D_kqfgo")
+
+[node name="Label" type="Label" parent="BulletClear" unique_id=1543712827]
+offset_left = -0.9999995
+offset_top = -0.99999994
+offset_right = 198.99995
+offset_bottom = 199.0
+scale = Vector2(0.01, 0.01)
+text = "EXPLODE!!!!!!!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="BulletClear" unique_id=814202701]
+offset_left = -20.0
+offset_top = -19.0
+offset_right = 20.0
+offset_bottom = 21.0
+
+[connection signal="area_entered" from="BulletClear" to="." method="_on_bullet_clear_area_entered"]
