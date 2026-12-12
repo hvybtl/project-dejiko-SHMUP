@@ -20,4 +20,3 @@ func _on_area_entered(area):
 	if area.has_method("kill"):
 		area.kill()
 	area.position.y+=100
-	area.scale*=2

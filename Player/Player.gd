@@ -7,6 +7,7 @@ var bombs = 2
 #var Rope = 10000
 #const credit = 0
 const SPEED = 5
+const FOCUSSPEED = 2.5
 var CanShoot = true
 var Invulnerable=false
 var Bombing = false
@@ -18,6 +19,7 @@ var score = 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
+	var focused = false
 	var direction = Vector2(0,0)
 	
 	if Input.is_action_pressed("UP"):
@@ -29,6 +31,9 @@ func _process(_delta):
 	if Input.is_action_pressed("RIGHT"):
 		direction.x+=1
 	
+	if Input.is_action_pressed("FOCUS"):
+		focused=true
+		
 	if Input.is_action_pressed("SHOOT") && CanShoot:
 		shoot()
 	
@@ -43,8 +48,13 @@ func _process(_delta):
 		Bombing=false
 		time_bombing=0
 		%BulletClear.scale=Vector2(0.01,0.01)
+		
+	
 	direction=direction.normalized() #.rotated(rotation) could be evil control gimmick
-	position+=(direction)*SPEED
+	if focused:
+		position+=(direction)*FOCUSSPEED
+	else:
+		position+=(direction)*SPEED
 	
 	if Invulnerable:
 		if frame_count%5==0:
