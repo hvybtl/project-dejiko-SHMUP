@@ -30,5 +30,8 @@ layout_mode = 2
 [node name="Bombs" type="Label" parent="VBoxContainer" unique_id=99232484]
 layout_mode = 2
 
-[node name="Label4" type="Label" parent="VBoxContainer" unique_id=191354975]
+[node name="ShotType" type="Label" parent="VBoxContainer" unique_id=191354975]
+layout_mode = 2
+
+[node name="Level" type="Label" parent="VBoxContainer" unique_id=728964333]
 layout_mode = 2

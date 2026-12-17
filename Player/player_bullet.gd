@@ -1,5 +1,6 @@
 extends Area2D
 
+
 var speed=30
 const RANGE = 1000
 var travelled=0

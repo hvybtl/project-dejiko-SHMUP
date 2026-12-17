@@ -22,7 +22,7 @@ collision_layer = 16777214
 script = ExtResource("1_5ljcc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=773647727]
-position = Vector2(0, -3)
+scale = Vector2(0.25409836, 0.3)
 sprite_frames = SubResource("SpriteFrames_32gta")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=263129000]

@@ -38,6 +38,7 @@ shape = SubResource("RectangleShape2D_32gta")
 
 [node name="BulletClear" type="Area2D" parent="." unique_id=2052350218]
 unique_name_in_owner = true
+visible = false
 top_level = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BulletClear" unique_id=70352851]
